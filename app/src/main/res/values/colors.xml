@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores del tema oscuro por defecto de Home Assistant. -->
+<resources>
+    <color name="ha_background">#111111</color>
+    <color name="ha_card">#1C1C1C</color>
+    <color name="ha_card_pressed">#2A2A2A</color>
+    <color name="ha_border">#2E2E2E</color>
+    <color name="ha_panel">#171717</color>
+    <color name="ha_text">#E1E1E1</color>
+    <color name="ha_primary">#03A9F4</color>
+</resources>

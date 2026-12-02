@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101418">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            style="@style/SettingsTitle"
+            android:text="@string/settings_title" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/label_url" />
+        <EditText
+            android:id="@+id/url"
+            style="@style/SettingsInput"
+            android:inputType="textUri" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/label_idle" />
+        <EditText
+            android:id="@+id/idle"
+            style="@style/SettingsInput"
+            android:inputType="number" />
+
+        <TextView android:id="@+id/dimLabel" style="@style/SettingsLabel" />
+        <SeekBar
+            android:id="@+id/dim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView android:id="@+id/sensitivityLabel" style="@style/SettingsLabel" />
+        <SeekBar
+            android:id="@+id/sensitivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Prueba en directo de la sensibilidad con la cámara frontal. -->
+        <TextView
+            android:id="@+id/motionTest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_tile"
+            android:padding="12dp"
+            android:textColor="#B3FFFFFF"
+            android:textSize="15sp" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/label_dock" />
+        <TextView
+            android:id="@+id/dockSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#B3FFFFFF"
+            android:textSize="15sp" />
+        <Button
+            android:id="@+id/chooseApps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/choose_apps" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/label_ha_token" />
+        <EditText
+            android:id="@+id/haToken"
+            style="@style/SettingsInput"
+            android:inputType="textPassword" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/label_weather_entity" />
+        <EditText
+            android:id="@+id/weatherEntity"
+            style="@style/SettingsInput"
+            android:hint="@string/weather_entity_hint"
+            android:inputType="text"
+            android:textColorHint="#66FFFFFF" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/label_pin" />
+        <EditText
+            android:id="@+id/pin"
+            style="@style/SettingsInput"
+            android:inputType="numberPassword" />
+
+        <Button
+            android:id="@+id/save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/save" />
+
+        <Button
+            android:id="@+id/restart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/restart" />
+
+        <!-- Lo único que saca del kiosko. -->
+        <TextView
+            style="@style/SettingsTitle"
+            android:layout_marginTop="32dp"
+            android:text="@string/label_outside" />
+
+        <TextView
+            android:id="@+id/lockStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#B3FFFFFF"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/overlayStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#B3FFFFFF"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/overlayPermission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/overlay_permission" />
+
+        <Button
+            android:id="@+id/classicLauncher"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/classic_launcher" />
+
+        <Button
+            android:id="@+id/homeSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/home_settings" />
+
+        <Button
+            android:id="@+id/androidSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/android_settings" />
+
+        <Button
+            android:id="@+id/lockRelease"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lock_release" />
+    </LinearLayout>
+</ScrollView>

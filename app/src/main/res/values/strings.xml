@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kiosko casa</string>
+
+    <string name="apps_title">Apps</string>
+    <string name="tile_home">Inicio</string>
+    <string name="tile_add">Añadir</string>
+    <string name="add_app">App instalada</string>
+    <string name="add_web">Enlace web</string>
+    <string name="web_name_hint">Nombre (p. ej. Frigate)</string>
+    <string name="web_url_hint">Dirección (p. ej. http://frigate.local:5000)</string>
+    <string name="no_more_apps">Ya están todas las apps en el panel</string>
+    <string name="already_in_panel">Ya está en el panel</string>
+    <string name="move_left">Mover antes</string>
+    <string name="move_right">Mover después</string>
+    <string name="remove">Quitar del panel</string>
+    <string name="add_to_home">Añadir al escritorio</string>
+    <string name="pin_not_supported">El escritorio no admite accesos directos</string>
+    <string name="new_app_title">App nueva</string>
+    <string name="new_app_message">Se ha instalado «%1$s». ¿La añado al panel de apps?</string>
+    <string name="new_app_add">Añadir</string>
+    <string name="new_app_skip">Ahora no</string>
+    <string name="add_shortcut_title">Añadir acceso directo</string>
+    <string name="add_shortcut_message">¿Añadir «%1$s» (de %2$s) al panel de apps?</string>
+    <string name="shortcut_added">Añadido al panel de apps</string>
+    <string name="shortcut_needs_home">Para abrir accesos directos, el kiosko tiene que ser la pantalla de inicio</string>
+    <string name="settings_short">Ajustes</string>
+    <string name="settings_title">Ajustes del kiosko</string>
+    <string name="pin_title">PIN de ajustes</string>
+    <string name="pin_wrong">PIN incorrecto</string>
+
+    <string name="dashboard_error">No se puede abrir %1$s\n\n%2$s\n\nSe reintentará en unos segundos. Toca para reintentar ya.</string>
+    <string name="camera_denied">Sin permiso de cámara no se puede detectar presencia</string>
+    <string name="camera_error">No se pudo iniciar la cámara</string>
+
+    <string name="label_url">URL del panel de Home Assistant</string>
+    <string name="label_idle">Segundos sin presencia ni toques antes de atenuar (con batería solo cuentan los toques)</string>
+    <string name="dim_value">Brillo en reposo: %1$d %% del normal (0 = apagada)</string>
+    <string name="motion_test_idle">Prueba: muévete delante de la tablet. %1$d de %2$d celdas</string>
+    <string name="motion_test_hit">Movimiento detectado (%1$d de %2$d celdas)</string>
+    <string name="motion_test_off">La prueba de sensibilidad necesita el permiso de cámara</string>
+
+    <string name="label_outside">Salir del kiosko</string>
+    <string name="classic_launcher">Abrir el launcher clásico</string>
+    <string name="no_classic_launcher">No hay otro launcher instalado</string>
+    <string name="choose_launcher">Elegir launcher</string>
+    <string name="overlay_permission">Permitir el botón flotante sobre otras apps</string>
+    <string name="overlay_ok">Botón flotante para volver al kiosko: activo</string>
+    <string name="lock_on">Bloqueo de gestos: activo. Deslizar desde abajo no saca del kiosko.</string>
+    <string name="lock_off">Bloqueo de gestos: no disponible. Hace falta hacer a la app propietaria del dispositivo (ver README).</string>
+    <string name="lock_release">Quitar el bloqueo de gestos para siempre</string>
+    <string name="lock_release_message">La app deja de ser propietaria del dispositivo. Para volver a activarlo hay que repetir el comando de ADB. ¿Seguir?</string>
+    <string name="back_to_kiosk">Volver al kiosko</string>
+    <string name="bubble_channel">Botón flotante</string>
+    <string name="bubble_notification">Botón para volver al kiosko activo</string>
+    <string name="sensitivity_value">Sensibilidad al movimiento: %1$d de 10</string>
+    <string name="label_dock">Apps del panel</string>
+    <string name="dock_empty">Ninguna</string>
+    <string name="app_missing">%1$s (no instalada)</string>
+    <string name="choose_apps">Elegir apps</string>
+    <string name="label_pin">PIN para abrir los ajustes (vacío = sin PIN)</string>
+    <string name="save">Guardar</string>
+    <string name="restart">Reiniciar el kiosko</string>
+    <string name="home_settings">Elegir pantalla de inicio</string>
+    <string name="android_settings">Abrir ajustes de Android</string>
+    <string name="saved">Guardado</string>
+    <string name="cannot_open">No se puede abrir en este dispositivo</string>
+    <string name="url_invalid">Debe empezar por http:// o https://</string>
+    <string name="idle_invalid">Mínimo 10 segundos</string>
+
+    <string name="clock_widget_label">Hora</string>
+    <string name="clock_widget_description">Hora y fecha en grande</string>
+    <string name="weather_widget_label">Temperatura</string>
+    <string name="weather_widget_description">Temperatura de Home Assistant en grande</string>
+    <string name="widget_setup">Toca para configurar</string>
+    <string name="widget_loading">Cargando…</string>
+    <string name="widget_offline">Sin conexión con Home Assistant</string>
+    <string name="widget_bad_token">Token de Home Assistant no válido</string>
+    <string name="widget_bad_url">URL del panel no válida</string>
+    <string name="widget_no_entity">No encuentro la entidad del tiempo</string>
+    <string name="label_ha_token">Token de Home Assistant para el widget (Perfil → Seguridad → Tokens de acceso de larga duración)</string>
+    <string name="label_weather_entity">Entidad de temperatura (vacío = la primera weather.*)</string>
+    <string name="weather_entity_hint">weather.forecast_casa o sensor.temperatura_exterior</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El modo kiosko no necesita ninguna política de administrador. -->
+<device-admin>
+    <uses-policies />
+</device-admin>

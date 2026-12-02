@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tile_size">136dp</dimen>
+    <dimen name="tile_gap">8dp</dimen>
+    <dimen name="fab_margin">24dp</dimen>
+    <dimen name="bubble_size">52dp</dimen>
+</resources>
