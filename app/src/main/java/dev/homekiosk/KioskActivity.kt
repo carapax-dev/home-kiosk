@@ -16,10 +16,12 @@ import android.os.Looper
 import android.os.Process
 import android.text.InputType
 import android.util.Log
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
@@ -66,7 +68,17 @@ class KioskActivity : AppCompatActivity() {
     /** Webs cuyo icono ya se ha pedido en esta sesión, para no repetir. */
     private val iconRequests = mutableSetOf<String>()
 
+    /** Reloj en reposo a la vista, y si está con el brillo subido por presencia. */
+    private var clockShown = false
+    private var clockBright = false
+
     private val dimRunnable = Runnable { dim() }
+    private val clockDimRunnable = Runnable {
+        if (!clockShown) return@Runnable
+        clockBright = false
+        motionCamera.analyzer.pause(TRANSITION_GRACE_MS)
+        setBrightness(clockDimLevel())
+    }
     private val retryRunnable = Runnable { binding.webView.reload() }
 
     private val batteryReceiver = object : BroadcastReceiver() {
@@ -141,7 +153,10 @@ class KioskActivity : AppCompatActivity() {
         super.onConfigurationChanged(newConfig)
         // Al girar cambian las columnas que caben y el sitio del botón.
         buildAppGrid()
-        binding.root.post { placeFab() }
+        binding.root.post {
+            placeFab()
+            if (clockShown) layoutClock()
+        }
     }
 
     override fun onResume() {
@@ -654,6 +669,8 @@ class KioskActivity : AppCompatActivity() {
             // Android apaga la pantalla como siempre.
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             stopCamera()
+            // El reloj en reposo es solo enchufada: vuelve el panel y luego se atenúa normal.
+            if (clockShown) wake(reschedule = false)
         }
         scheduleDim()
     }
@@ -671,6 +688,10 @@ class KioskActivity : AppCompatActivity() {
         if (showingWebLink()) goHome()
         // La luz de la pantalla cambia lo que ve la cámara: no es presencia.
         motionCamera.analyzer.pause(TRANSITION_GRACE_MS)
+        if (plugged && config.idleClock) {
+            showClock()
+            return
+        }
         val percent = config.dimPercent
         // Capa negra encima de todo: oscurece en proporción al brillo que haya,
         // sea cual sea el del sistema. 0 % = además retroiluminación al mínimo;
@@ -685,6 +706,7 @@ class KioskActivity : AppCompatActivity() {
             dimmed = false
             motionCamera.analyzer.pause(TRANSITION_GRACE_MS)
             binding.dimOverlay.visibility = View.GONE
+            hideClock()
             setBrightness(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
         }
         if (reschedule) scheduleDim()
@@ -697,8 +719,62 @@ class KioskActivity : AppCompatActivity() {
     private fun onMotionDetected() {
         runOnUiThread {
             if (!plugged) return@runOnUiThread
-            if (dimmed) wake() else scheduleDim()
+            when {
+                !dimmed -> scheduleDim()
+                // Con el reloj en reposo, la presencia solo sube el brillo; un toque vuelve al panel.
+                clockShown -> brightenClock()
+                else -> wake()
+            }
         }
+    }
+
+    // ---------------------------------------------------------------- Reloj en reposo
+
+    private fun showClock() {
+        clockShown = true
+        clockBright = false
+        layoutClock()
+        binding.idleClock.visibility = View.VISIBLE
+        setBrightness(clockDimLevel())
+    }
+
+    private fun hideClock() {
+        if (!clockShown) return
+        clockShown = false
+        clockBright = false
+        handler.removeCallbacks(clockDimRunnable)
+        binding.idleClock.visibility = View.GONE
+    }
+
+    /** Presencia delante: el reloj sube de brillo un rato y luego vuelve a bajar solo. */
+    private fun brightenClock() {
+        handler.removeCallbacks(clockDimRunnable)
+        handler.postDelayed(clockDimRunnable, CLOCK_BRIGHT_MS)
+        if (clockBright) return
+        clockBright = true
+        motionCamera.analyzer.pause(TRANSITION_GRACE_MS)
+        setBrightness((clockDimLevel() + CLOCK_BRIGHT_BOOST).coerceAtMost(1f))
+    }
+
+    private fun clockDimLevel() = config.clockBrightness / 100f
+
+    /** Tamaños proporcionales al lado corto de la pantalla, para que valga en vertical y en horizontal. */
+    private fun layoutClock() {
+        val metrics = resources.displayMetrics
+        val side = minOf(binding.root.width, binding.root.height).takeIf { it > 0 }
+            ?: minOf(metrics.widthPixels, metrics.heightPixels)
+        val analog = config.clockStyle == ClockStyle.ANALOG
+        binding.analogClock.visibility = if (analog) View.VISIBLE else View.GONE
+        binding.digitalClock.visibility = if (analog) View.GONE else View.VISIBLE
+        binding.analogClock.layoutParams = binding.analogClock.layoutParams.apply {
+            width = (side * 0.62f).toInt()
+            height = width
+        }
+        binding.digitalClock.setTextSize(TypedValue.COMPLEX_UNIT_PX, side * 0.30f)
+        binding.clockDate.setTextSize(TypedValue.COMPLEX_UNIT_PX, side * 0.045f)
+        (binding.clockDate.layoutParams as ViewGroup.MarginLayoutParams).topMargin =
+            (side * if (analog) 0.06f else 0.02f).toInt()
+        binding.clockDate.requestLayout()
     }
 
     // ---------------------------------------------------------------- Cámara
@@ -740,5 +816,9 @@ class KioskActivity : AppCompatActivity() {
         private const val FAB_IDLE_ALPHA = 0.55f
         /** Tras atenuar o encender, tiempo en que la cámara no cuenta movimiento. */
         private const val TRANSITION_GRACE_MS = 2_000L
+        /** Cuánto se queda el reloj con el brillo subido tras la última presencia. */
+        private const val CLOCK_BRIGHT_MS = 10_000L
+        /** Cuánto sube el brillo del reloj con presencia (fracción del máximo). */
+        private const val CLOCK_BRIGHT_BOOST = 0.4f
     }
 }

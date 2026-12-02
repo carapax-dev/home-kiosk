@@ -33,6 +33,26 @@ class KioskConfig(context: Context) {
         get() = prefs.getInt(KEY_DIM, DEFAULT_DIM_PERCENT)
         set(value) = prefs.edit().putInt(KEY_DIM, value.coerceIn(0, 100)).apply()
 
+    /**
+     * Reloj en reposo: enchufada, en vez de atenuar el panel se queda un reloj
+     * con la fecha sobre negro. Con batería se atenúa como siempre.
+     */
+    var idleClock: Boolean
+        get() = prefs.getBoolean(KEY_IDLE_CLOCK, false)
+        set(value) = prefs.edit().putBoolean(KEY_IDLE_CLOCK, value).apply()
+
+    var clockStyle: ClockStyle
+        get() = ClockStyle.fromKey(prefs.getString(KEY_CLOCK_STYLE, null))
+        set(value) = prefs.edit().putString(KEY_CLOCK_STYLE, value.key).apply()
+
+    /**
+     * Brillo de la pantalla con el reloj en reposo, de 1 a 100 % del máximo
+     * (absoluto, no relativo al brillo normal, para que siempre se lea).
+     */
+    var clockBrightness: Int
+        get() = prefs.getInt(KEY_CLOCK_BRIGHTNESS, DEFAULT_CLOCK_BRIGHTNESS)
+        set(value) = prefs.edit().putInt(KEY_CLOCK_BRIGHTNESS, value.coerceIn(1, 100)).apply()
+
     /** Sensibilidad del detector de movimiento, de 1 (poca) a 10 (mucha). */
     var sensitivity: Int
         get() = prefs.getInt(KEY_SENS, DEFAULT_SENSITIVITY)
@@ -143,6 +163,9 @@ class KioskConfig(context: Context) {
         private const val KEY_URL = "dashboard_url"
         private const val KEY_IDLE = "idle_seconds"
         private const val KEY_DIM = "dim_percent"
+        private const val KEY_IDLE_CLOCK = "idle_clock"
+        private const val KEY_CLOCK_STYLE = "clock_style"
+        private const val KEY_CLOCK_BRIGHTNESS = "clock_brightness"
         private const val KEY_SENS = "sensitivity"
         private const val KEY_DOCK_LEGACY = "dock_packages"
         private const val KEY_PANEL = "panel_items"
@@ -154,9 +177,20 @@ class KioskConfig(context: Context) {
         const val DEFAULT_IDLE_SECONDS = 60
         const val DEFAULT_DIM_PERCENT = 0
         const val DEFAULT_SENSITIVITY = 5
+        const val DEFAULT_CLOCK_BRIGHTNESS = 15
         val DEFAULT_PANEL = listOf(
             "io.homeassistant.companion.android",
             "com.mcu.reolink",
         )
+    }
+}
+
+/** Cómo se dibuja el reloj en reposo. */
+enum class ClockStyle(val key: String) {
+    DIGITAL("digital"),
+    ANALOG("analog");
+
+    companion object {
+        fun fromKey(key: String?) = entries.firstOrNull { it.key == key } ?: DIGITAL
     }
 }

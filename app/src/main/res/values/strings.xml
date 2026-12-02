@@ -35,7 +35,11 @@
 
     <string name="label_url">URL del panel de Home Assistant</string>
     <string name="label_idle">Segundos sin presencia ni toques antes de atenuar (con batería solo cuentan los toques)</string>
-    <string name="dim_value">Brillo en reposo: %1$d %% del normal (0 = apagada)</string>
+    <string name="dim_value">Brillo en reposo: %1$d %% del normal (0 = apagada). Con el reloj en reposo, solo con batería</string>
+    <string name="label_idle_clock">Reloj en reposo: enchufada, en vez de atenuar el panel se queda un reloj con la fecha. Al moverse delante sube el brillo; un toque vuelve al panel.</string>
+    <string name="clock_digital">Digital</string>
+    <string name="clock_analog">Analógico</string>
+    <string name="clock_brightness_value">Brillo del reloj: %1$d %% (mientras arrastras, esta pantalla lo muestra)</string>
     <string name="motion_test_idle">Prueba: muévete delante de la tablet. %1$d de %2$d celdas</string>
     <string name="motion_test_hit">Movimiento detectado (%1$d de %2$d celdas)</string>
     <string name="motion_test_off">La prueba de sensibilidad necesita el permiso de cámara</string>

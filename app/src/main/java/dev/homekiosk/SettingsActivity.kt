@@ -10,7 +10,9 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.View
+import android.view.WindowManager
 import android.widget.SeekBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -58,12 +60,36 @@ class SettingsActivity : AppCompatActivity() {
 
         binding.dim.max = 100
         binding.dim.progress = config.dimPercent
-        bindSeekLabel(binding.dim) { getString(R.string.dim_value, it) }
+        bindSeekLabel(binding.dim, binding.dimLabel) { getString(R.string.dim_value, it) }
+
+        binding.idleClock.isChecked = config.idleClock
+        binding.clockOptions.visibility = if (config.idleClock) View.VISIBLE else View.GONE
+        binding.idleClock.setOnCheckedChangeListener { _, on ->
+            binding.clockOptions.visibility = if (on) View.VISIBLE else View.GONE
+        }
+        binding.clockStyle.check(
+            if (config.clockStyle == ClockStyle.ANALOG) R.id.clockAnalog else R.id.clockDigital,
+        )
+        binding.clockBrightness.max = 99  // 1..100
+        binding.clockBrightness.progress = config.clockBrightness - 1
+        bindSeekLabel(
+            binding.clockBrightness, binding.clockBrightnessLabel,
+            // Mientras se arrastra, esta pantalla toma ese brillo para verlo.
+            onTracking = { tracking ->
+                setBrightness(
+                    if (tracking) (binding.clockBrightness.progress + 1) / 100f
+                    else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE,
+                )
+            },
+        ) {
+            if (binding.clockBrightness.isPressed) setBrightness((it + 1) / 100f)
+            getString(R.string.clock_brightness_value, it + 1)
+        }
 
         binding.sensitivity.max = 9  // 1..10
         binding.sensitivity.progress = config.sensitivity - 1
         testSensitivity = config.sensitivity
-        bindSeekLabel(binding.sensitivity) {
+        bindSeekLabel(binding.sensitivity, binding.sensitivityLabel) {
             testSensitivity = it + 1
             getString(R.string.sensitivity_value, it + 1)
         }
@@ -179,19 +205,24 @@ class SettingsActivity : AppCompatActivity() {
         open(intent)
     }
 
-    private fun bindSeekLabel(bar: SeekBar, label: (Int) -> String) {
-        val update = { v: Int ->
-            when (bar) {
-                binding.dim -> binding.dimLabel.text = label(v)
-                else -> binding.sensitivityLabel.text = label(v)
-            }
-        }
-        update(bar.progress)
+    private fun bindSeekLabel(
+        bar: SeekBar,
+        labelView: TextView,
+        onTracking: (Boolean) -> Unit = {},
+        label: (Int) -> String,
+    ) {
+        labelView.text = label(bar.progress)
         bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) = update(progress)
-            override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
-            override fun onStopTrackingTouch(seekBar: SeekBar) = Unit
+            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+                labelView.text = label(progress)
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar) = onTracking(true)
+            override fun onStopTrackingTouch(seekBar: SeekBar) = onTracking(false)
         })
+    }
+
+    private fun setBrightness(value: Float) {
+        window.attributes = window.attributes.apply { screenBrightness = value }
     }
 
     private fun renderDock() {
@@ -246,6 +277,10 @@ class SettingsActivity : AppCompatActivity() {
         config.idleSeconds = idle
         config.dimPercent = binding.dim.progress
         config.sensitivity = binding.sensitivity.progress + 1
+        config.idleClock = binding.idleClock.isChecked
+        config.clockStyle =
+            if (binding.clockStyle.checkedRadioButtonId == R.id.clockAnalog) ClockStyle.ANALOG else ClockStyle.DIGITAL
+        config.clockBrightness = binding.clockBrightness.progress + 1
         config.settingsPin = binding.pin.text.toString()
         config.panelItems = panel
         config.haToken = binding.haToken.text.toString()

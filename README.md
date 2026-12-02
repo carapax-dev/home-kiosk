@@ -43,6 +43,11 @@ panel de la casa.
   porcentaje elegido de su brillo normal, o se apaga (0 % = brillo 0 + capa
   negra). Con movimiento o un toque, vuelve. El primer toque solo despierta; no
   pulsa nada del panel.
+- **Reloj en reposo** (opcional, en los ajustes): enchufada, en vez de atenuar
+  el panel queda solo un reloj digital o analógico con la fecha, sobre negro y
+  con el brillo elegido (absoluto, para que siempre se lea). Al moverse delante
+  de la tablet el brillo sube 40 puntos durante 10 s; un toque vuelve al panel.
+  Con batería se atenúa como siempre.
 - **Con batería**: cámara apagada. Se atenúa igual tras N segundos sin toques
   y después Android apaga la pantalla como siempre.
 - **Ajustes**: botón «Ajustes» de la barra inferior del panel, con un toque. Se
@@ -118,7 +123,8 @@ siempre»** deja de ser propietaria (después se pueden volver a añadir cuentas
 
 | Fichero | Qué hace |
 |---|---|
-| `KioskActivity.kt` | Dashboard, botón flotante y panel de apps, estado de carga y atenuación |
+| `KioskActivity.kt` | Dashboard, botón flotante y panel de apps, estado de carga, atenuación y reloj en reposo |
+| `AnalogClockView.kt` | Reloj analógico del reposo |
 | `MotionAnalyzer.kt` | Detección de movimiento por diferencia de luminancia en una rejilla 16×12, descontando el cambio de luz global |
 | `MotionCamera.kt` | Cámara frontal a baja resolución para el detector (kiosko y prueba de los ajustes) |
 | `KioskLock.kt` | Modo kiosko de Android (lock task) si la app es propietaria del dispositivo |

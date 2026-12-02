@@ -128,4 +128,45 @@
         android:background="@android:color/black"
         android:elevation="16dp"
         android:visibility="gone" />
+
+    <!--
+        Reloj en reposo (enchufada, si está activado): solo la hora y la fecha
+        sobre negro. El tamaño lo fija KioskActivity según la pantalla.
+    -->
+    <LinearLayout
+        android:id="@+id/idleClock"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        android:elevation="17dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <dev.homekiosk.AnalogClockView
+            android:id="@+id/analogClock"
+            android:layout_width="300dp"
+            android:layout_height="300dp" />
+
+        <TextClock
+            android:id="@+id/digitalClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="#FFFFFF" />
+
+        <TextClock
+            android:id="@+id/clockDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="EEEE, d 'de' MMMM"
+            android:format24Hour="EEEE, d 'de' MMMM"
+            android:maxLines="1"
+            android:textColor="#B3FFFFFF" />
+    </LinearLayout>
 </FrameLayout>

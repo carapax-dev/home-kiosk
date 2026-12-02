@@ -32,6 +32,54 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
+        <!-- Reloj en reposo (solo enchufada). -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/idleClock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/label_idle_clock"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:id="@+id/clockOptions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioGroup
+                android:id="@+id/clockStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/clockDigital"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="24dp"
+                    android:text="@string/clock_digital"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <RadioButton
+                    android:id="@+id/clockAnalog"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_analog"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+            </RadioGroup>
+
+            <TextView android:id="@+id/clockBrightnessLabel" style="@style/SettingsLabel" />
+            <SeekBar
+                android:id="@+id/clockBrightness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
         <TextView android:id="@+id/sensitivityLabel" style="@style/SettingsLabel" />
         <SeekBar
             android:id="@+id/sensitivity"
